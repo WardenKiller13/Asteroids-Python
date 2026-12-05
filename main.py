@@ -43,6 +43,12 @@ def main():
                 log_event("player_hit")
                 print("Game over!")
                 sys.exit()
+        for sprite in asteroids:
+            for i in shots:
+                if i.collides_with(sprite):
+                    log_event("asteroid_shot")
+                    sprite.split()
+                    i.kill()
 
 
 
